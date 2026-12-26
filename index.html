@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>WARD ZERO — Last Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-view" aria-label="WARD ZERO 3D game"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Ward Zero home"><span class="mark">W<span>0</span></span><span class="wordmark-name">NIGHTFALL<span>PROTOCOL</span></span></a>
+      <div class="top-right"><span class="live-dot"></span><span id="district-label">HARBOR WARD · 23:47</span><button class="icon-button" id="audio-toggle" aria-label="Toggle audio">♫ <span>AUDIO</span></button></div>
+    </header>
+
+    <section id="menu-screen" class="screen active">
+      <div class="menu-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A CINEMATIC OPEN-WARD ACTION GAME</div>
+        <h1>WARD<br><em>ZERO</em></h1>
+        <div class="subtitle"><span class="subtitle-slash">//</span> LAST LIGHT</div>
+        <p class="intro-copy">The city went dark at 23:00.<br>One convoy can still make it out.</p>
+        <button id="start-button" class="primary-button"><span>▶</span> BEGIN STORY MISSION <b>01</b></button>
+        <div class="menu-note"><span class="pulse"></span> SINGLE PLAYER <i>•</i> OPEN WARD <i>•</i> MOBILE READY</div>
+      </div>
+      <div class="menu-side-note"><span>CHAPTER 01</span><b>THE LONG<br>WAY HOME</b><small>HARBOR WARD<br>EMERGENCY ZONE</small></div>
+      <div class="cinema-caption"><span class="caption-rule"></span><span id="menu-caption">THE SIRENS STOPPED FIRST.</span></div>
+      <div class="menu-bottom"><span>© NIGHT SHIFT STUDIOS</span><span>TOUCH / WASD TO MOVE <i>·</i> TAP FIRE TO SURVIVE</span><span>BUILD 01.04.26</span></div>
+    </section>
+
+    <section id="briefing-screen" class="screen">
+      <div class="briefing-card">
+        <div class="briefing-top"><span>FIELD DISPATCH <b>● LIVE</b></span><span>HARBOR WARD / 23:47</span></div>
+        <div class="briefing-body">
+          <div class="briefing-index">01<span> / 03</span></div>
+          <div><div class="eyebrow">STORY MISSION · LAST LIGHT</div><h2>GET THE<br><em>MEDS OUT.</em></h2><p>Dr. Sato is holding the last antiviral case at Saint Oran's Clinic. The south bridge is still open—but not for long.</p>
+            <div class="mission-steps"><div><span>01</span><b>REACH THE CLINIC</b><small>2 BLOCKS EAST</small></div><div><span>02</span><b>SECURE THE CASE</b><small>HOSTILES IN THE WARD</small></div><div><span>03</span><b>DRIVE TO EXTRACTION</b><small>FOLLOW THE BEACON</small></div></div>
+          </div>
+        </div>
+        <div class="dispatch-quote"><span class="radio-icon">◖</span><div><b>DISPATCH · CHANNEL 04</b><p>“Rook, if that case gets across the bridge, this whole night means something.”</p></div></div>
+        <button id="deploy-button" class="primary-button"><span>▶</span> DEPLOY TO HARBOR WARD <b>↗</b></button>
+      </div>
+      <div class="briefing-footer">WASD / LEFT STICK <span>MOVE</span><i>·</i> SPACE / SHOOT <span>FIRE</span><i>·</i> E <span>ENTER VEHICLE</span></div>
+    </section>
+
+    <section id="hud" class="hud hidden">
+      <div class="mission-panel"><div class="panel-kicker"><span class="live-dot"></span> STORY MISSION <b>01</b><span class="mission-time" id="mission-time">00:00</span></div><div class="objective" id="objective-title">REACH SAINT ORAN'S</div><div class="objective-detail" id="objective-detail">Follow the amber beacon · 180 m</div><div class="objective-bar"><span></span></div></div>
+      <div class="map-panel"><div class="map-head"><span>WARD MAP</span><span>N ↑</span></div><div id="minimap"><canvas id="map-canvas" width="120" height="120"></canvas><div class="map-player"></div></div><div class="map-coord">HARBOR DISTRICT <b>07-A</b></div></div>
+      <div class="status-panel"><div class="status-label">ROOK <span id="stance-label">ON FOOT</span></div><div class="health-row"><span>VITALS</span><div class="meter"><i id="health-meter"></i></div><b id="health-number">100</b></div><div class="weapon-card"><img id="weapon-image" alt="Current weapon"/><div><div class="ammo-row"><span>▰</span><b id="ammo-count">12</b><small id="ammo-reserve">/ 048</small></div><span class="weapon-name" id="weapon-name">M9 SERVICE</span><div class="ammo-type" id="ammo-type">9×19 mm · BALL</div></div></div><button class="weapon-cycle" id="weapon-cycle" aria-label="Switch weapon">⇄ <span>CHANGE WEAPON</span><b>1–4</b></button></div>
+      <div class="radio-toast" id="radio-toast"><span class="radio-icon">◖</span><div><b id="radio-speaker">DISPATCH</b><p id="radio-line"></p></div></div>
+      <div class="center-prompt hidden" id="center-prompt">TAP <b>ENTER</b> TO DRIVE</div>
+      <div class="mission-complete hidden" id="mission-complete"><span>MISSION COMPLETE</span><h2>LAST LIGHT.</h2><p>Harbor Ward will see another morning.</p><button id="return-menu" class="primary-button">RETURN TO MENU ↗</button></div>
+      <div class="mobile-controls" id="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob"></div></div><button class="touch-action melee" id="melee-button">✦<small>MELEE</small></button><button class="touch-action fire" id="fire-button">◎<small>FIRE</small></button><button class="touch-action drive hidden" id="drive-button">↗<small>DRIVE</small></button></div>
+      <div class="desktop-hints" id="desktop-hints"><span><b>W A S D</b> MOVE</span><span><b>CLICK</b> FIRE</span><span><b>F</b> MELEE</span><span><b>E</b> DRIVE</span></div>
+    </section>
+
+    <div id="dialogue" class="dialogue hidden"><div class="speaker-tag"><span class="radio-icon">◖</span><b id="dialogue-speaker">ROOK</b><small>VOICE CHANNEL · 04</small></div><p id="dialogue-text"></p><button id="dialogue-continue">TAP TO CONTINUE <span>↗</span></button></div>
+    <div id="loading-cover"><div class="loader-mark">W<span>0</span></div><div class="loading-line"><i></i></div><span>CONNECTING TO HARBOR WARD…</span></div>
+    <div id="portrait-warning"><b>ROTATE DEVICE</b><span>Widen your view to enter the ward</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
